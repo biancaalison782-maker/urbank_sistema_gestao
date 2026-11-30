@@ -1,4 +1,6 @@
-﻿using BackUrbanPark.Model;
+﻿using backUrbanPark.Model;
+using backUrbanPark.Repository;
+using BackUrbanPark.Model;
 using BackUrbanPark.Repository;
 using frmUrbanPark.Parts;
 using System;
@@ -7,6 +9,7 @@ using System.ComponentModel;
 using System.Data;
 using System.Drawing;
 using System.Linq;
+using System.Reflection.Metadata.Ecma335;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -22,26 +25,25 @@ namespace frmUrbanPark
 
         private void frmListVagas_Load(object sender, EventArgs e)
         {
-
             carregarDadosEMontarVisualizacao();
-
         }
 
         private void carregarDadosEMontarVisualizacao()
         {
 
-            List<Vaga> listaDevagas = VagaRepository.BuscarTodos();
+            List<Vaga> listaDevagas = VagaRepository.ListarTodas();
 
             flwCardVagas.Controls.Clear();
 
             foreach (Vaga vaga in listaDevagas)
             {
+
                 string strNumeroVaga = vaga.Numero_vaga.ToString();
                 StatusVaga statusVaga = Enum.Parse<StatusVaga>(vaga.Status.ToString());
-
                 int idVaga = vaga.Id;
 
                 ctrStatusVagas cardVaga = new ctrStatusVagas();
+
                 cardVaga.IdVaga = idVaga;
                 cardVaga.StatusVaga = statusVaga;
                 cardVaga.NumeroVaga = strNumeroVaga;
@@ -54,26 +56,29 @@ namespace frmUrbanPark
 
         public void cardVaga_click(object sender, EventArgs e)
         {
-
             ctrStatusVagas cardSelecionado = (ctrStatusVagas)sender;
 
             if (cardSelecionado.StatusVaga == StatusVaga.Livre)
             {
+                // Inicializa o formulário de entrada e passa as informações da vaga.
                 frmRegistrarEntrada frmEntrada = new frmRegistrarEntrada(
                     cardSelecionado.NumeroVaga,
                     cardSelecionado.IdVaga
-                    );
+                );
+
                 frmEntrada.ShowDialog();
+
             }
             else
             {
-              
+                frmRegistrarSaida frmSaida = new frmRegistrarSaida();
 
-               
+                frmSaida.ShowDialog();
+
             }
-                MessageBox.Show($"Vaga: {cardSelecionado.NumeroVaga} || Status: {cardSelecionado.StatusVaga}");
-
         }
+
+
         private void flwCardVagas_Paint(object sender, PaintEventArgs e)
         {
 

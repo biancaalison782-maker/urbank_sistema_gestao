@@ -107,8 +107,9 @@
             // dtInfoHrEntrada
             // 
             dtInfoHrEntrada.CalendarFont = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            dtInfoHrEntrada.CustomFormat = "HH:mm";
             dtInfoHrEntrada.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            dtInfoHrEntrada.Format = DateTimePickerFormat.Time;
+            dtInfoHrEntrada.Format = DateTimePickerFormat.Custom;
             dtInfoHrEntrada.Location = new Point(176, 107);
             dtInfoHrEntrada.Name = "dtInfoHrEntrada";
             dtInfoHrEntrada.ShowUpDown = true;

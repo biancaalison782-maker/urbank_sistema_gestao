@@ -1,6 +1,6 @@
 ﻿namespace frmUrbanPark
 {
-    partial class frmRegistarSaida
+    partial class frmRegistarSaida : Form
     {
         /// <summary>
         /// Required designer variable.

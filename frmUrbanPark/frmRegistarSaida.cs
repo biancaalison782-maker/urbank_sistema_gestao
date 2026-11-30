@@ -15,6 +15,18 @@ namespace frmUrbanPark
         public frmRegistarSaida()
         {
             InitializeComponent();
+
+
+        }
+
+        public frmRegistrarEntrada(string numVaga, int idVaga) : this()
+        {
+            _numVaga = numVaga;
+            _idCarga = idVaga;
+        }
+        private void lblVagaSelecionada_Click(object sender, EventArgs e)
+        {
+
         }
 
         private void pictureBox1_Click(object sender, EventArgs e)
@@ -35,6 +47,11 @@ namespace frmUrbanPark
         private void frmRegistarSaida_Load(object sender, EventArgs e)
         {
 
+        }
+       
+        private void btnCancelar_Click(object sender, EventArgs e)
+        {
+            this.Close();
         }
     }
 }

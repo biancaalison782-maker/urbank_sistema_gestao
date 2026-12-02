@@ -33,9 +33,11 @@
             // 
             // flwCardVagas
             // 
-            flwCardVagas.Location = new Point(191, 156);
+            flwCardVagas.AutoScroll = true;
+            flwCardVagas.Dock = DockStyle.Fill;
+            flwCardVagas.Location = new Point(0, 0);
             flwCardVagas.Name = "flwCardVagas";
-            flwCardVagas.Size = new Size(200, 100);
+            flwCardVagas.Size = new Size(800, 450);
             flwCardVagas.TabIndex = 0;
             // 
             // frmListVagas

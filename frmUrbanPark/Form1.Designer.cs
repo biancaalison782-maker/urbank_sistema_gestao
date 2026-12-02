@@ -28,18 +28,30 @@
         /// </summary>
         private void InitializeComponent()
         {
+            ctrStatusVagas1 = new frmUrbanPark.Parts.ctrStatusVagas();
             SuspendLayout();
+            // 
+            // ctrStatusVagas1
+            // 
+            ctrStatusVagas1.BackColor = Color.FromArgb(223, 247, 231);
+            ctrStatusVagas1.Location = new Point(12, 12);
+            ctrStatusVagas1.Name = "ctrStatusVagas1";
+            ctrStatusVagas1.Size = new Size(150, 150);
+            ctrStatusVagas1.TabIndex = 0;
             // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1355, 644);
+            ClientSize = new Size(1305, 644);
+            Controls.Add(ctrStatusVagas1);
             Name = "Form1";
             Text = "Form1";
             ResumeLayout(false);
         }
 
         #endregion
+
+        private Parts.ctrStatusVagas ctrStatusVagas1;
     }
 }

@@ -1,7 +1,6 @@
 ﻿using backUrbanPark.Model;
 using backUrbanPark.Repository;
 using BackUrbanPark.Model;
-using BackUrbanPark.Repository;
 using frmUrbanPark.Parts;
 using System;
 using System.Collections.Generic;
@@ -60,18 +59,25 @@ namespace frmUrbanPark
 
             if (cardSelecionado.StatusVaga == StatusVaga.Livre)
             {
+
                 // Inicializa o formulário de entrada e passa as informações da vaga.
                 frmRegistrarEntrada frmEntrada = new frmRegistrarEntrada(
                     cardSelecionado.NumeroVaga,
                     cardSelecionado.IdVaga
                 );
 
-                frmEntrada.ShowDialog();
+                if (frmEntrada.ShowDialog() == DialogResult.OK)
+                {
+                    carregarDadosEMontarVisualizacao();
+                }
 
             }
             else
             {
-                frmRegistrarSaida frmSaida = new frmRegistrarSaida();
+                frmRegistrarSaida frmSaida = new frmRegistrarSaida(
+                    cardSelecionado.NumeroVaga,
+                    cardSelecionado.IdVaga
+                 );
 
                 frmSaida.ShowDialog();
 

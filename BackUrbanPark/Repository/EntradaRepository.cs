@@ -14,7 +14,7 @@ namespace BackUrbanPark.Repository
         /// Busca os dados do veículo e do cliente para preencher a tela de entrada.
         /// Retorna null quando a placa não estiver cadastrada.
         /// </summary>
-        public static DadosEntradaVeiculo? BuscarPorPlaca (string placa)
+        public static DadosEntradaVeiculo? BuscarDadosPorPlaca(string placa)
         {
             const string sql = @"
                 SELECT

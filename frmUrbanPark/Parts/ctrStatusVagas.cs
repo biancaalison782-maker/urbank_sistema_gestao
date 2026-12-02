@@ -10,7 +10,6 @@ using System.Windows.Forms;
 
 namespace frmUrbanPark.Parts
 {
-
     public enum StatusVaga { Livre, Ocupada }
 
     public partial class ctrStatusVagas : UserControl
@@ -19,10 +18,14 @@ namespace frmUrbanPark.Parts
         private string _numeroVaga;
         private int _idVaga;
 
+        // Evento púlico com assinatura de delegado EventHandler,
+        // que será disparado quando o card for clicado
+        // (object Sender, EventArgs e)
+        public event EventHandler CardClicado;
+
+
         private Color _verdeClaro = Color.FromArgb(223, 247, 231);
         private Color _vermelhoClaro = Color.FromArgb(254, 224, 221);
-
-        public event EventHandler CardClicado;
 
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public StatusVaga StatusVaga { get => _statusVaga; set => _statusVaga = value; }
@@ -34,22 +37,36 @@ namespace frmUrbanPark.Parts
         public ctrStatusVagas()
         {
             InitializeComponent();
-        }
 
-        private void ctrStatusVagas_Load(object sender, EventArgs e)
-        {
-            atualizarAparenciaCard();
-
+            // =================================================================
+            // 2. INSCRIÇÃO NOS EVENTOS INTERNOS (+=)
+            // No Windows Forms, clicar em um Label ou PictureBox dentro de um
+            // UserControl NÃO dispara o Click do UserControl automaticamente.
+            // Por isso, conectamos o Click do fundo, do texto e da imagem
+            // ao mesmo método (AoClicarNoCard), garantindo que o card inteiro
+            // seja clicável.
+            // =================================================================
             this.Click += AoClicarNoCard;
             this.lblNumeroVaga.Click += AoClicarNoCard;
             this.picStatusVaga.Click += AoClicarNoCard;
-
         }
 
         private void label1_Click(object sender, EventArgs e)
         {
 
         }
+        private void AoClicarNoCard(object sender, EventArgs e)
+        {
+            // Dispara o evento CardClicado, se houver algum inscrito
+            CardClicado?.Invoke(this, EventArgs.Empty);
+        }
+
+
+        private void ctrStatusVagas_Load(object sender, EventArgs e)
+        {
+            atualizarAparenciaCard();
+        }
+
         private void atualizarAparenciaCard()
         {
             this.lblNumeroVaga.Text = this.NumeroVaga;
@@ -58,32 +75,23 @@ namespace frmUrbanPark.Parts
             {
                 this.BackColor = _verdeClaro;
                 this.picStatusVaga.Image = Properties.Resources.carIconVerde;
-
             }
-
             else
             {
+
                 this.BackColor = _vermelhoClaro;
                 this.picStatusVaga.Image = Properties.Resources.carIconVermelho;
+
             }
+
         }
 
         private void picStatusVaga_Click(object sender, EventArgs e)
         {
 
         }
-        
-
-        private void AoClicarNoCard(object sender, EventArgs e)
-        {
-
-            //Dispara o evento CardClicado, se houver algum inscrito
-            CardClicado?.Invoke(this, EventArgs.Empty);
-        }
-
+    
 
 
     }
-
-   
 }

@@ -6,6 +6,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Diagnostics.Eventing.Reader;
 using System.Drawing;
 using System.Linq;
 using System.Reflection.Metadata.Ecma335;
@@ -20,11 +21,12 @@ namespace frmUrbanPark
         public frmListVagas()
         {
             InitializeComponent();
+            carregarDadosEMontarVisualizacao();
         }
 
         private void frmListVagas_Load(object sender, EventArgs e)
         {
-            carregarDadosEMontarVisualizacao();
+            
         }
 
         private void carregarDadosEMontarVisualizacao()
@@ -77,9 +79,10 @@ namespace frmUrbanPark
                 frmRegistrarSaida frmSaida = new frmRegistrarSaida(
                     cardSelecionado.NumeroVaga,
                     cardSelecionado.IdVaga
-                 );
+                 
+                );
 
-                frmSaida.ShowDialog();
+                (frmSaida.ShowDialog() == DialogResult.OK)
 
             }
         }

@@ -1,6 +1,7 @@
 ﻿using backUrbanPark.Model;
 using BackUrbanPark;
 using BackUrbanPark.Model;
+using BackUrbanPark.Model.DTO;
 using BackUrbanPark.Repository;
 using MySqlConnector;
 using System;
@@ -12,6 +13,7 @@ using System.Threading.Tasks;
 namespace backUrbanPark.Repository
 {
     public static class VagaRepository
+
     {
 
 

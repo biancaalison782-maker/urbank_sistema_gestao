@@ -1,5 +1,7 @@
 ﻿using backUrbanPark.Model.DTO;
 using backUrbanPark.Repository;
+using BackUrbanPark.Services;
+using BackUrbanPark.Model;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -17,6 +19,10 @@ namespace frmUrbanPark
 
         private string _numVaga;
         private int _idVaga;
+
+        private DadosSaidaVeiculo? dadosSaida = null;
+        private decimal vlrPagamento = 0;
+        DateTime dataHoraSaida;
 
 
         public frmRegistrarSaida()
@@ -64,6 +70,32 @@ namespace frmUrbanPark
 
         }
 
+        private void calcularDiferencaPermanencia(DateTime hInicio, DateTime hFim)
+        {
+            TimeSpan diferenca = hFim - hInicio;
+
+            int qtdHoras = (int)diferenca.TotalHours;
+            int qtdMinutos = diferenca.Minutes;
+            int qtdDias = diferenca.Days;
+
+            vlrPagamento = TarifaService.calcularPagamento(qtdDias, qtdHoras, qtdMinutos);
+
+            if (qtdDias >=1)
+            {
+                lblTempoPermanencia.Text =
+                    $"{qtdDias.ToString()} {(qtdDias > 1 ? "dias" : "dia")}," +
+                    $"{qtdHoras:D2}:{qtdMinutos:D2}";
+
+            }
+            else
+            {
+                txtInfoTempoPermanencia.Text = $"{qtdHoras:D2}:{qtdMinutos:D2}";
+            }
+
+            lblValorAPagar.Text = vlrPagamento.ToString("C2");
+                
+        }
+
 
         private void lblVagaSelecionada_Click(object sender, EventArgs e)
         {
@@ -89,6 +121,30 @@ namespace frmUrbanPark
         private void btnCancelar_Click(object sender, EventArgs e)
         {
             this.Close();
+        }
+
+        private void btnRegistarSaida_CLick(object sender, EventArgs e)
+        {
+            if(dadosSaida == null)
+            {
+                MessageBox.Show("Movimentação não encontrada!",
+                    "Ateção",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Exclamation);
+                return;
+            }
+            bool sucesso = SaidaVeiculoRepository.RegistrarSaida(
+                dadosSaida.IdMovimentacao,
+                dataHoraSaida,
+                vlrPagamento);
+            if (sucesso)
+            {
+                MessageBox.Show("Movimentação registrada com sucesso",
+                    "Sucesso",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+
+            }
         }
     }
 }

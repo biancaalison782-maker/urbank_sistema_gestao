@@ -29,18 +29,18 @@
         private void InitializeComponent()
         {
             panel1 = new Panel();
-            label3 = new Label();
-            button3 = new Button();
-            button1 = new Button();
             pictureBox1 = new PictureBox();
+            label3 = new Label();
+            btnLimpar = new Button();
+            btnCadastrar = new Button();
             label1 = new Label();
-            textBox1 = new TextBox();
+            txtNome = new TextBox();
             label2 = new Label();
-            textBox2 = new TextBox();
+            txtTelefone = new TextBox();
             label4 = new Label();
-            textBox3 = new TextBox();
+            txtEmail = new TextBox();
             label5 = new Label();
-            textBox4 = new TextBox();
+            txtCpf = new TextBox();
             panel2 = new Panel();
             panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
@@ -56,6 +56,17 @@
             panel1.Size = new Size(176, 322);
             panel1.TabIndex = 18;
             // 
+            // pictureBox1
+            // 
+            pictureBox1.Image = Properties.Resources.person_80dp_E3E3E3_FILL0_wght400_GRAD0_opsz48;
+            pictureBox1.Location = new Point(40, 79);
+            pictureBox1.Name = "pictureBox1";
+            pictureBox1.Size = new Size(80, 80);
+            pictureBox1.SizeMode = PictureBoxSizeMode.AutoSize;
+            pictureBox1.TabIndex = 22;
+            pictureBox1.TabStop = false;
+            pictureBox1.Click += pictureBox1_Click;
+            // 
             // label3
             // 
             label3.AutoSize = true;
@@ -68,38 +79,28 @@
             label3.Text = "Cadastro\r\nde Cliente\r\n";
             label3.Click += label3_Click;
             // 
-            // button3
+            // btnLimpar
             // 
-            button3.BackColor = Color.FromArgb(17, 16, 25);
-            button3.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            button3.ForeColor = Color.Cornsilk;
-            button3.Location = new Point(376, 256);
-            button3.Name = "button3";
-            button3.Size = new Size(125, 42);
-            button3.TabIndex = 17;
-            button3.Text = "Limpar";
-            button3.UseVisualStyleBackColor = false;
+            btnLimpar.BackColor = Color.FromArgb(17, 16, 25);
+            btnLimpar.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnLimpar.ForeColor = Color.Cornsilk;
+            btnLimpar.Location = new Point(376, 256);
+            btnLimpar.Name = "btnLimpar";
+            btnLimpar.Size = new Size(125, 42);
+            btnLimpar.TabIndex = 17;
+            btnLimpar.Text = "Limpar";
+            btnLimpar.UseVisualStyleBackColor = false;
             // 
-            // button1
+            // btnCadastrar
             // 
-            button1.BackColor = Color.FromArgb(84, 33, 143);
-            button1.Location = new Point(524, 256);
-            button1.Name = "button1";
-            button1.Size = new Size(125, 42);
-            button1.TabIndex = 15;
-            button1.Text = "Cadastrar";
-            button1.UseVisualStyleBackColor = false;
-            // 
-            // pictureBox1
-            // 
-            pictureBox1.Image = Properties.Resources.person_80dp_E3E3E3_FILL0_wght400_GRAD0_opsz48;
-            pictureBox1.Location = new Point(40, 79);
-            pictureBox1.Name = "pictureBox1";
-            pictureBox1.Size = new Size(80, 80);
-            pictureBox1.SizeMode = PictureBoxSizeMode.AutoSize;
-            pictureBox1.TabIndex = 22;
-            pictureBox1.TabStop = false;
-            pictureBox1.Click += pictureBox1_Click;
+            btnCadastrar.BackColor = Color.FromArgb(84, 33, 143);
+            btnCadastrar.Location = new Point(524, 256);
+            btnCadastrar.Name = "btnCadastrar";
+            btnCadastrar.Size = new Size(125, 42);
+            btnCadastrar.TabIndex = 15;
+            btnCadastrar.Text = "Cadastrar";
+            btnCadastrar.UseVisualStyleBackColor = false;
+            btnCadastrar.Click += button1_Click;
             // 
             // label1
             // 
@@ -112,12 +113,12 @@
             label1.Text = "Nome Completo:";
             label1.Click += label1_Click;
             // 
-            // textBox1
+            // txtNome
             // 
-            textBox1.Location = new Point(16, 98);
-            textBox1.Name = "textBox1";
-            textBox1.Size = new Size(100, 23);
-            textBox1.TabIndex = 20;
+            txtNome.Location = new Point(16, 98);
+            txtNome.Name = "txtNome";
+            txtNome.Size = new Size(158, 23);
+            txtNome.TabIndex = 20;
             // 
             // label2
             // 
@@ -125,16 +126,16 @@
             label2.ForeColor = SystemColors.ButtonFace;
             label2.Location = new Point(15, 11);
             label2.Name = "label2";
-            label2.Size = new Size(52, 15);
+            label2.Size = new Size(51, 15);
             label2.TabIndex = 21;
             label2.Text = "Telefone";
             // 
-            // textBox2
+            // txtTelefone
             // 
-            textBox2.Location = new Point(15, 29);
-            textBox2.Name = "textBox2";
-            textBox2.Size = new Size(100, 23);
-            textBox2.TabIndex = 22;
+            txtTelefone.Location = new Point(15, 29);
+            txtTelefone.Name = "txtTelefone";
+            txtTelefone.Size = new Size(159, 23);
+            txtTelefone.TabIndex = 22;
             // 
             // label4
             // 
@@ -146,12 +147,12 @@
             label4.TabIndex = 23;
             label4.Text = "email:";
             // 
-            // textBox3
+            // txtEmail
             // 
-            textBox3.Location = new Point(198, 98);
-            textBox3.Name = "textBox3";
-            textBox3.Size = new Size(100, 23);
-            textBox3.TabIndex = 24;
+            txtEmail.Location = new Point(199, 98);
+            txtEmail.Name = "txtEmail";
+            txtEmail.Size = new Size(158, 23);
+            txtEmail.TabIndex = 24;
             // 
             // label5
             // 
@@ -163,23 +164,23 @@
             label5.TabIndex = 25;
             label5.Text = "Cpf:";
             // 
-            // textBox4
+            // txtCpf
             // 
-            textBox4.Location = new Point(199, 29);
-            textBox4.Name = "textBox4";
-            textBox4.Size = new Size(100, 23);
-            textBox4.TabIndex = 26;
+            txtCpf.Location = new Point(199, 29);
+            txtCpf.Name = "txtCpf";
+            txtCpf.Size = new Size(158, 23);
+            txtCpf.TabIndex = 26;
             // 
             // panel2
             // 
             panel2.Controls.Add(label2);
-            panel2.Controls.Add(textBox3);
-            panel2.Controls.Add(textBox4);
+            panel2.Controls.Add(txtEmail);
+            panel2.Controls.Add(txtCpf);
             panel2.Controls.Add(label4);
-            panel2.Controls.Add(textBox2);
+            panel2.Controls.Add(txtTelefone);
             panel2.Controls.Add(label5);
             panel2.Controls.Add(label1);
-            panel2.Controls.Add(textBox1);
+            panel2.Controls.Add(txtNome);
             panel2.Location = new Point(203, 21);
             panel2.Name = "panel2";
             panel2.Size = new Size(459, 169);
@@ -193,8 +194,8 @@
             ClientSize = new Size(674, 320);
             Controls.Add(panel2);
             Controls.Add(panel1);
-            Controls.Add(button1);
-            Controls.Add(button3);
+            Controls.Add(btnCadastrar);
+            Controls.Add(btnLimpar);
             Name = "frmCadastroCliente";
             Text = "frmCadastroCliente";
             panel1.ResumeLayout(false);
@@ -208,17 +209,17 @@
         #endregion
         private Panel panel1;
         private Label label3;
-        private Button button3;
-        private Button button1;
+        private Button btnLimpar;
+        private Button btnCadastrar;
         private PictureBox pictureBox1;
         private Label label1;
         private Panel panel2;
-        private TextBox textBox1;
+        private TextBox txtNome;
         private Label label2;
-        private TextBox textBox2;
+        private TextBox txtTelefone;
         private Label label4;
-        private TextBox textBox3;
+        private TextBox txtEmail;
         private Label label5;
-        private TextBox textBox4;
+        private TextBox txtCpf;
     }
 }

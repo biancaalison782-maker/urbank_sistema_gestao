@@ -120,10 +120,10 @@
   <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
   <data name="pictureBox5.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
-        iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
-        YQUAAACPSURBVEhL7ZFBCoAwDAR9gfgWEfRb4gN8aqEbcusblNwk2NJFUQ8O7CWwO4c0zQ8DgBHAVorv
-        UPixs/gOxS0jJT4nEJEZwOrvWRhBSqk9/KZOwggMVe0pCSswVHWoluQEh4Ga5CWvCUpQf2AF1LjBCEII
-        HTVuMAIjxrhUjxusgOYxQSm+QyEikx/08Z2fy+wFHZuujexGEQAAAABJRU5ErkJggg==
+        iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAABGdBTUEAALGPC/xhBQAAAJlJREFUSEvt
+        lEEKgCAURD1BdJYI6lrRATqqoOLOM5QffiFR9kcqWvRgFsI4byGofiCstV3MnAtXyzga3IerZdwykuNz
+        AufcEPsTH69BBCGEau2LJYiA8N43kAQVEFHSiiVngmRAknPJWuLjRnJZElyQA3oHVPDoI2uta2icQASE
+        MWYUjxOoAOY1QS5cLSN+Xv3RaBqu/tyFUgsFHZuuBEo8WwAAAABJRU5ErkJggg==
 </value>
   </data>
 </root>

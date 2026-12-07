@@ -82,7 +82,12 @@ namespace frmUrbanPark
                  
                 );
 
-                (frmSaida.ShowDialog() == DialogResult.OK)
+                if(frmSaida.ShowDialog() == DialogResult.OK)
+                {
+                    carregarDadosEMontarVisualizacao();
+                }
+                       
+                
 
             }
         }

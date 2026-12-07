@@ -31,9 +31,9 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmMenuEstacionamento));
             label1 = new Label();
             label2 = new Label();
-            button1 = new Button();
-            button2 = new Button();
-            button3 = new Button();
+            btnCadastrarCliente = new Button();
+            btnCadastrarVeiculo = new Button();
+            btnSair = new Button();
             label3 = new Label();
             label4 = new Label();
             pictureBox1 = new PictureBox();
@@ -72,40 +72,41 @@
             label2.TabIndex = 1;
             label2.Text = "Selecione uma opção no menu ao lado:";
             // 
-            // button1
+            // btnCadastrarCliente
             // 
-            button1.BackColor = Color.FromArgb(84, 33, 143);
-            button1.ForeColor = SystemColors.ButtonHighlight;
-            button1.Location = new Point(238, 104);
-            button1.Name = "button1";
-            button1.Size = new Size(180, 42);
-            button1.TabIndex = 2;
-            button1.Text = "Cadastro de Cliente";
-            button1.UseVisualStyleBackColor = false;
+            btnCadastrarCliente.BackColor = Color.FromArgb(84, 33, 143);
+            btnCadastrarCliente.ForeColor = SystemColors.ButtonHighlight;
+            btnCadastrarCliente.Location = new Point(238, 104);
+            btnCadastrarCliente.Name = "btnCadastrarCliente";
+            btnCadastrarCliente.Size = new Size(180, 42);
+            btnCadastrarCliente.TabIndex = 2;
+            btnCadastrarCliente.Text = "Cadastro de Cliente";
+            btnCadastrarCliente.UseVisualStyleBackColor = false;
+          
             // 
-            // button2
+            // btnCadastrarVeiculo
             // 
-            button2.BackColor = Color.FromArgb(84, 33, 143);
-            button2.ForeColor = SystemColors.ButtonHighlight;
-            button2.Location = new Point(439, 104);
-            button2.Name = "button2";
-            button2.Size = new Size(189, 42);
-            button2.TabIndex = 3;
-            button2.Text = "Cadastro de Veículo";
-            button2.UseVisualStyleBackColor = false;
+            btnCadastrarVeiculo.BackColor = Color.FromArgb(84, 33, 143);
+            btnCadastrarVeiculo.ForeColor = SystemColors.ButtonHighlight;
+            btnCadastrarVeiculo.Location = new Point(439, 104);
+            btnCadastrarVeiculo.Name = "btnCadastrarVeiculo";
+            btnCadastrarVeiculo.Size = new Size(189, 42);
+            btnCadastrarVeiculo.TabIndex = 3;
+            btnCadastrarVeiculo.Text = "Cadastro de Veículo";
+            btnCadastrarVeiculo.UseVisualStyleBackColor = false;
             // 
-            // button3
+            // btnSair
             // 
-            button3.BackColor = Color.FromArgb(17, 16, 25);
-            button3.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            button3.ForeColor = Color.Cornsilk;
-            button3.Location = new Point(379, 172);
-            button3.Name = "button3";
-            button3.Size = new Size(164, 42);
-            button3.TabIndex = 4;
-            button3.Text = "Sair";
-            button3.UseVisualStyleBackColor = false;
-            button3.Click += button3_Click;
+            btnSair.BackColor = Color.FromArgb(17, 16, 25);
+            btnSair.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnSair.ForeColor = Color.Cornsilk;
+            btnSair.Location = new Point(379, 172);
+            btnSair.Name = "btnSair";
+            btnSair.Size = new Size(164, 42);
+            btnSair.TabIndex = 4;
+            btnSair.Text = "Sair";
+            btnSair.UseVisualStyleBackColor = false;
+            btnSair.Click += button3_Click;
             // 
             // label3
             // 
@@ -202,9 +203,9 @@
             Controls.Add(pictureBox4);
             Controls.Add(pictureBox3);
             Controls.Add(panel1);
-            Controls.Add(button3);
-            Controls.Add(button2);
-            Controls.Add(button1);
+            Controls.Add(btnSair);
+            Controls.Add(btnCadastrarVeiculo);
+            Controls.Add(btnCadastrarCliente);
             Controls.Add(label2);
             Controls.Add(label1);
             Name = "frmMenuEstacionamento";
@@ -225,9 +226,9 @@
 
         private Label label1;
         private Label label2;
-        private Button button1;
-        private Button button2;
-        private Button button3;
+        private Button btnCadastrarCliente;
+        private Button btnCadastrarVeiculo;
+        private Button btnSair;
         private Label label3;
         private Label label4;
         private PictureBox pictureBox1;

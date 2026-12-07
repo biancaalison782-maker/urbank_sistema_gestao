@@ -1,56 +1,57 @@
-﻿using BackUrbanPark.Model.DTO;
+﻿using backUrbanPark.Model;
+using backUrbanPark.Model.DTO;
+using backUrbanPark.Repository;
+using BackUrbanPark.Model.DTO;
 using BackUrbanPark.Repository;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection.Metadata.Ecma335;
 using System.Text;
 using System.Threading.Tasks;
-using BackUrbanPark.Model;
 
-namespace BackUrbanPark.Services
+namespace backUrbanPark.Services
 {
     public static class TarifaService
     {
 
-        public static decimal calcularPagamento(Permanencia tempoPermanencia)
+        public static decimal calcularPagamento(int qtdDias, int qtdHoras, int qtdMinutos)
         {
             decimal valorTotal = 0;
+
+            // Tarifa do banco de dados
             Tarifa? tarifaVigente = TarifaRepository.BuscarVigente();
 
-            //horas incluidas 1 - 12 // hora_adicional - 6 // Pernoite 35, diaria 50 
-
-            if(tarifaVigente != null && tempoPermanencia !=null)
-
-
-                //calculo de diárias
-
+            if (tarifaVigente != null)
             {
-                if (tempoPermanencia.DiasPermanencia >= 1)
+                // Calculo de diárias --- 
+                if (qtdDias >= 1)
                 {
-                    valorTotal += tarifaVigente.ValorDiaria * tempoPermanencia.DiasPermanencia;
+                    valorTotal += tarifaVigente.ValorDiaria * qtdDias;
                 }
 
-
-                //minutos adicionais
-                if (qtd >= 1)
+                // Minutos adicionais
+                if (qtdMinutos >= 15)
                 {
-
+                    valorTotal += tarifaVigente.ValorHoraAdicional;
                 }
 
-                //calculo das horas
+                // Cálculo das horas
                 if (qtdHoras >= 1)
                 {
-                    // valor primeira hora
+                    // Valor primeira hora
                     valorTotal += tarifaVigente.ValorInicial;
 
-                    // valor horas adicionais
+                    // Valor horas adicionais
                     int horasAdicionais = qtdHoras - 1;
                     valorTotal += tarifaVigente.ValorHoraAdicional * horasAdicionais;
                 }
-                
-            }
-            return valorTotal;
 
+            }
+
+            return valorTotal;
         }
+
+
     }
 }

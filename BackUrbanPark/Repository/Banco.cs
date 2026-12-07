@@ -131,5 +131,50 @@ namespace BackUrbanPark.Repository
                 throw;
             }
         }
-    }
+        public static MySqlCommand CadastrarCliente(MySqlConnection conexao)
+        {
+
+            
+            using (var conexao = new Banco().ObterBanco())
+               
+            {
+                
+                conexao.Open();
+            }
+
+                string sql = @"INSERT INTO clientes (nome, cpf, telefone, email, data_cadastro) VALUES (@nome, @cpf, @telefone, @email, @data_cadastro)";
+            using (var cmd = new MySqlCommand(sql, conexao))
+            {
+                string nome = "@nome";
+                string cpf = "@cpf";
+                string telefone = "@telefone";
+                string email = "@email";
+                string data_cadastro = "@data_cadastro";
+
+                using (var cmd = new MySqlCommand(sql, conexao))
+                {
+                    cmd.Parameters.AddWithValue("@nome", nome);
+                    cmd.Parameters.AddWithValue("@cpf", cpf);
+                    cmd.Parameters.AddWithValue("@telefone", telefone);
+                    cmd.Parameters.AddWithValue("@email", email);
+                    cmd.Parameters.AddWithValue("@data_cadastro", data_cadastro);
+
+                    cmd.ExecuteNonQuery();
+
+
+                }
+
+            }
+            MessageBox.Show("Cliente cadastrado com sucesso!");
+
+            LimparCampos();
+        }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Erro ao cadastrar cliente: " + ex.Message);
+            }
+
+
 }
+      
+}   }

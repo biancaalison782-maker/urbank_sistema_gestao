@@ -63,6 +63,26 @@ namespace frmUrbanPark.Properties {
         /// <summary>
         ///   Consulta um recurso localizado do tipo System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap Banner_Roxo_UrbanPark__Registrar_Entrada {
+            get {
+                object obj = ResourceManager.GetObject("Banner Roxo UrbanPark_ Registrar Entrada", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Consulta um recurso localizado do tipo System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Banner_Roxo_UrbanPark__Registrar_Entrada1 {
+            get {
+                object obj = ResourceManager.GetObject("Banner Roxo UrbanPark_ Registrar Entrada1", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Consulta um recurso localizado do tipo System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap carIconVerde {
             get {
                 object obj = ResourceManager.GetObject("carIconVerde", resourceCulture);

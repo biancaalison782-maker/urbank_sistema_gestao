@@ -1,6 +1,6 @@
 ﻿using backUrbanPark.Model.DTO;
 using backUrbanPark.Repository;
-using BackUrbanPark.Services;
+using backUrbanPark.Services;
 using BackUrbanPark.Model;
 using System;
 using System.Collections.Generic;
@@ -31,7 +31,7 @@ namespace frmUrbanPark
 
         }
 
-        public frmRegistrarSaida(string numVaga, int idVaga) :this()
+        public frmRegistrarSaida(string numVaga, int idVaga) : this()
         {
             _numVaga = numVaga;
             _idVaga = idVaga;
@@ -80,7 +80,7 @@ namespace frmUrbanPark
 
             vlrPagamento = TarifaService.calcularPagamento(qtdDias, qtdHoras, qtdMinutos);
 
-            if (qtdDias >=1)
+            if (qtdDias >= 1)
             {
                 lblTempoPermanencia.Text =
                     $"{qtdDias.ToString()} {(qtdDias > 1 ? "dias" : "dia")}," +
@@ -93,7 +93,7 @@ namespace frmUrbanPark
             }
 
             lblValorAPagar.Text = vlrPagamento.ToString("C2");
-                
+
         }
 
 
@@ -116,8 +116,8 @@ namespace frmUrbanPark
         {
 
         }
-  
-       
+
+
         private void btnCancelar_Click(object sender, EventArgs e)
         {
             this.Close();
@@ -125,7 +125,7 @@ namespace frmUrbanPark
 
         private void btnRegistarSaida_CLick(object sender, EventArgs e)
         {
-            if(dadosSaida == null)
+            if (dadosSaida == null)
             {
                 MessageBox.Show("Movimentação não encontrada!",
                     "Ateção",
@@ -145,6 +145,46 @@ namespace frmUrbanPark
                     MessageBoxIcon.Information);
 
             }
+        }
+
+        private void panel2_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void lblPlacaVeiculo_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void txtInfoTempoPermanencia_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void panel1_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void label2_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label4_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label6_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void txtPlacaCliente_TextChanged(object sender, EventArgs e)
+        {
+
         }
     }
 }
